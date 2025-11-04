@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Semangat PJJ NYA! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fff0f6;
+      --bg2: #f0f8ff;
+      --accent: #ff6b6b;
+      --accent2: #6b8cff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Nunito',system-ui,Arial}
+    body{
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:30px;
+    }
+    .card{
+      width:min(820px,95%);
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.75));
+      border-radius:22px;padding:36px;box-shadow:0 10px 30px rgba(20,20,60,0.08);
+      position:relative;overflow:hidden;text-align:center
+    }
+    .title{
+      font-size:48px;letter-spacing:1px;margin:6px 0 8px;color:#333;font-weight:900;
+      transform-origin:center;animation:wiggle 2.2s ease-in-out infinite;
+      display:flex;align-items:center;justify-content:center;gap:12px
+    }
+    .subtitle{color:#555;margin-bottom:18px}
+
+    .emoji{font-size:56px;transform:translateY(2px);}
+    @keyframes wiggle{
+      0%{transform:rotate(-3deg) scale(1)}
+      25%{transform:rotate(3deg) scale(1.03)}
+      50%{transform:rotate(0deg) scale(1)}
+      75%{transform:rotate(-2deg) scale(1.02)}
+      100%{transform:rotate(-3deg) scale(1)}
+    }
+
+    .pill{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(107,107,255,0.12)}
+
+    .heart{display:inline-block;margin-left:6px;animation:pulse 1s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+    .buttons{margin-top:20px;display:flex;gap:12px;justify-content:center}
+    button{font-weight:800;padding:10px 14px;border-radius:12px;border:0;cursor:pointer}
+    .btn-spark{background:#fff;border:2px solid var(--accent);color:var(--accent)}
+    .btn-boost{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+
+    /* floating sticky notes */
+    .note{position:absolute;top:10px;left:14px;width:140px;padding:10px;border-radius:10px;background:#fff7f9;box-shadow:0 8px 20px rgba(0,0,0,0.06);transform:rotate(-6deg);font-weight:700;color:#b33}
+    .note2{position:absolute;bottom:18px;right:18px;width:120px;padding:8px;border-radius:10px;background:#eef7ff;color:#226;box-shadow:0 8px 20px rgba(0,0,0,0.06);transform:rotate(6deg);font-weight:700}
+
+    /* confetti layer */
+    #confetti{pointer-events:none;position:absolute;inset:0}
+
+    /* footer */
+    .footer{margin-top:22px;color:#666;font-size:13px}
+
+    /* small mobile tweaks */
+    @media (max-width:420px){.title{font-size:32px}.emoji{font-size:44px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="note">jangan lupa camilan SAMA JAJAN 🍪</div>
+    <div class="note2">JANGAN MUAK BANGUN LANGSUNG BUKA ZOOM</div>
+
+    <div class="title">
+      <span class="emoji">📚</span>
+      <div>
+        <div style="font-size:18px;color:#888;font-weight:700">Hai, pejuang PJJ!</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <span class="pill">SEMANGAT PJJ <span class="heart">❤️</span></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="subtitle">Belajar santai, tapi jangan lupa senyum. Kamu BISA XIXIXI~ 😄</p>
+
+    <div class="buttons">
+      <button class="btn-spark" id="toggleCute">MODE LUCU</button>
+      <button class="btn-boost" id="boost">MODE Semangat!</button>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="footer">(LEON <strong>LEON</strong> GATENG + KEREN + KECE)</div>
+  </div>
+
+  <script>
+    // Simple confetti generator
+    const cv = document.getElementById('confetti');
+    const ctx = cv.getContext('2d');
+    let particles = [];
+    function resize(){cv.width = cv.clientWidth; cv.height = cv.clientHeight}
+    window.addEventListener('resize', resize); resize();
+
+    function makeParticles(x){
+      const colors = ['#FF6B6B','#FFD166','#6BCB77','#4D96FF','#FF9DE2'];
+      for(let i=0;i<40;i++){
+        particles.push({
+          x: x || Math.random()*cv.width,
+          y: -10 - Math.random()*20,
+          vx: (Math.random()-0.5)*6,
+          vy: Math.random()*3+2,
+          size: Math.random()*8+4,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          life: 0, ttl: Math.random()*80+60, rot: Math.random()*360
+        });
+      }
+    }
+
+    function step(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vx*3; p.life++;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+        ctx.restore();
+        if(p.y>cv.height+50 || p.life>p.ttl) particles.splice(i,1);
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+
+    // Boost sound (tiny cheerful beep)
+    function playBoost(){
+      try{
+        const A = new (window.AudioContext||window.webkitAudioContext)();
+        const o = A.createOscillator(); const g = A.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(880,A.currentTime);
+        g.gain.setValueAtTime(0, A.currentTime);
+        g.gain.linearRampToValueAtTime(0.08,A.currentTime+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,A.currentTime+0.6);
+        o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime+0.7);
+      }catch(e){console.log('Audio not supported',e)}
+    }
+
+    // Button handlers
+    document.getElementById('boost').addEventListener('click', ()=>{
+      makeParticles(); playBoost();
+      // small extra: wiggle title by temporarily increasing animation speed
+      const t = document.querySelector('.title');
+      t.style.animationDuration = '0.9s'; setTimeout(()=>t.style.animationDuration='2.2s',700);
+    });
+
+    // Cute mode toggles small visuals
+    let cute=false;
+    document.getElementById('toggleCute').addEventListener('click', ()=>{
+      cute = !cute;
+      document.documentElement.style.setProperty('--bg1', cute? '#fff7e6':'#fff0f6');
+      document.documentElement.style.setProperty('--bg2', cute? '#e8f7ff':'#f0f8ff');
+      document.querySelector('.pill').textContent = cute? 'SEMANGAT PJJ ✨':'SEMANGAT PJJ ❤️';
+      makeParticles();
+    });
+
+    // allow clicking anywhere on card to spawn particles
+    document.querySelector('.card').addEventListener('click', (e)=>{
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      makeParticles(x);
+    });
+  </script>
+</body>
+</html>
